@@ -5,7 +5,7 @@ that sets a default HTML5 video playback speed on every site and gives you quick
 manual control — with a tachometer-style gauge, per-site speed memory, and
 optional YouTube cleanup. Free, private, and open source.
 
-> Part of the `Domdhi.*` family · Media domain · Domdhi.OS design system.
+> Made by [Domdhi](https://domdhi.com). MIT-licensed, no tracking, no network requests.
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/video-speed-playback-cont/hnmmnmjgefjmdjjekbfdcnglmiibkmhj">
@@ -39,7 +39,7 @@ sends **nothing**, anywhere. That claim is **verifiable**, not just stated:
   ```bash
   grep -rn "fetch\|XMLHttpRequest\|http://\|https://" src/   # only same-page DOM + domdhi.com link
   ```
-- **No remote host permissions for data.** `src/manifest.json` requests
+- **One broad permission, used narrowly.** `src/manifest.json` requests
   `<all_urls>` solely so the content script can read and set the `playbackRate`
   of `<video>` elements on whatever page you're watching. It does **not** read
   page content, form input, or history. The only other permissions are `storage`
@@ -48,7 +48,7 @@ sends **nothing**, anywhere. That claim is **verifiable**, not just stated:
   *your* browser account — never to us. See [docs/privacy-policy.md](docs/privacy-policy.md).
 
 **Branding is reserved.** The MIT license covers the code. The names *Tach* /
-*Domdhi.Tach* / *Domdhi* and the Domdhi.OS visual identity are **not** licensed —
+*Domdhi.Tach* / *Domdhi* and the Domdhi visual identity are **not** licensed —
 forks must rebrand.
 
 ## 🚀 Install
@@ -87,13 +87,13 @@ That's the easy way. To run from source instead:
 │   ├── content-youtube.js  # YouTube-specific behaviors (IIFE-wrapped)
 │   ├── background.js       # Service worker
 │   ├── constants.js        # Shared constants / settings schema (single source)
-│   ├── theme.css           # Shared Domdhi.OS design tokens
+│   ├── theme.css           # Shared design tokens (colors, type, spacing)
 │   ├── popup/              # Action popup UI (the tachometer)
 │   ├── options/            # Settings page (also embedded in the popup)
 │   └── icons/              # Extension icons
 ├── tests/                  # Jest unit tests
 ├── e2e/                    # Playwright end-to-end tests
-├── docs/                   # Design specs, store listing, privacy policy
+├── docs/                   # Privacy policy; product requirements, architecture, design
 └── package-extension.js    # Builds a Web Store zip from src/
 ```
 
@@ -101,6 +101,7 @@ That's the easy way. To run from source instead:
 
 | Task | Command |
 |------|---------|
+| Install dev dependencies | `npm install` (needs Node.js; Playwright browsers for e2e: `npx playwright install chromium`) |
 | Run unit tests | `npm test` |
 | Run e2e tests | `npm run e2e` |
 | Package for the Web Store | `npm run package` (zips `src/` → `dist/`) |
@@ -111,5 +112,5 @@ extension to see changes.
 
 ## 📜 License
 
-[MIT](LICENSE) — code only. The *Tach* / *Domdhi* names and Domdhi.OS branding are
+[MIT](LICENSE) — code only. The *Tach* / *Domdhi* names and Domdhi branding are
 reserved; forks must use a different name and identity.
